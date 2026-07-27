@@ -1,0 +1,10 @@
+{
+  "name": "Capitulation Watch",
+  "short_name": "Cap Watch",
+  "description": "A free US stock market stress dashboard.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#111827",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

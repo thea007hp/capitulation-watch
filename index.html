@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="A free market capitulation dashboard using public market sentiment data." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Capitulation Watch</title>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">US STOCK MARKET</p>
+        <h1>Capitulation Watch</h1>
+        <p class="subtitle">A simple stress dashboard — not a buy or sell signal.</p>
+      </div>
+      <button id="refreshBtn" class="refresh" type="button" aria-label="Refresh market data">Refresh</button>
+    </header>
+
+    <section class="hero card" aria-live="polite">
+      <div class="gauge-wrap">
+        <div id="gauge" class="gauge" style="--score:50">
+          <div class="gauge-inner">
+            <span id="score" class="score">--</span>
+            <span class="out-of">/100</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p id="verdict" class="verdict">Loading…</p>
+        <p id="explanation" class="explanation">Fetching the latest available public data.</p>
+        <p id="updated" class="updated"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Stress indicators</h2>
+        <span id="dataStatus" class="pill">Connecting</span>
+      </div>
+      <div id="components" class="grid"></div>
+    </section>
+
+    <section class="card checklist">
+      <h2>What true capitulation usually looks like</h2>
+      <div class="check-row"><span>VIX</span><strong>Often above 40</strong></div>
+      <div class="check-row"><span>Sentiment</span><strong>Extreme fear</strong></div>
+      <div class="check-row"><span>Breadth</span><strong>Indiscriminate selling</strong></div>
+      <div class="check-row"><span>Credit</span><strong>Spreads widening sharply</strong></div>
+      <div class="check-row"><span>Confirmation</span><strong>Powerful rebound / 90% up day</strong></div>
+    </section>
+
+    <details class="card methodology">
+      <summary>How the dashboard decides</summary>
+      <p>The app reverses a 0–100 fear-and-greed score into a stress score, then adjusts the wording using the component readings. It is designed as a warning dashboard, not as an exact bottom detector.</p>
+      <ul>
+        <li>0–34: Normal / low stress</li>
+        <li>35–54: Correction risk</li>
+        <li>55–69: High stress</li>
+        <li>70–84: Near capitulation</li>
+        <li>85–100: Capitulation-like conditions</li>
+      </ul>
+    </details>
+
+    <footer>
+      <p>Data: FearGreedChart public API. Independent from CNN. Market data may be delayed or unavailable.</p>
+      <p>Educational use only. Futures and stocks can cause substantial losses.</p>
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
